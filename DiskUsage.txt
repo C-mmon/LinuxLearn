@@ -1,0 +1,51 @@
+When we are dealing with df -ah and df -h
+df -ah will display all the filesystem which is present in the system.
+They may even include
+(i) proc
+(ii) sysfs
+(iii) tmpfs
+(iv) cgroup
+(v) devtmpfs
+
+
+Now, suppose there is an extra drive which is present, how can you mount the given device.
+
+
+So, ideally, to discover all the drives which are unmounted you can check 
+lsblk command 
+
+You can further use the lsblk -f command.
+--------------------------------------------------
+General syntax:
+
+laborant@ubuntu-01:~$ lsblk -f
+NAME
+    FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+vda ext4   1.0         a9928411-dea4-472c-9109-c1a334bcb8ab     73G     2% /
+vdb ext4   1.0         bb6438a0-a96c-4965-9b31-4837d8b6a9a0        
+
+laborant@ubuntu-01:~$ sudo blkid
+/dev/vdb: UUID="bb6438a0-a96c-4965-9b31-4837d8b6a9a0" BLOCK_SIZE="4096" TYPE="ext4"
+/dev/vda: UUID="a9928411-dea4-472c-9109-c1a334bcb8ab" BLOCK_SIZE="4096" TYPE="ext4"
+
+Failure: When I used the command, I found the issue 
+laborant@ubuntu-01:/$ sudo mount -t nfs /mnt/aniket /dev/vdb
+mount: /dev/vdb: bad option; for several filesystems (e.g. nfs, cifs) you might need a /sbin/mount.<type> helper program.
+       dmesg(1) may have more information after failed mount system call
+Dumb person: always understand what is nfs share and what is ext4, these two are different concept.
+
+--------------------------------------------------
+  Interesting challenge:
+Split a btrfs drive into multiple partition and the 
+
+
+Real-world servers often need their storage divided for different purposes: fast, journaled filesystems like ext4 for logs and system data, 
+and advanced filesystems like btrfs for application data that benefits from features like snapshots, compression, and copy-on-write semantics.
+
+
+  
+
+
+
+
+
